@@ -1,0 +1,25 @@
+# 代理註冊表（擴充新 Agent 僅需修改此檔）
+# 規格來源：docs/PRD-SPEC.md 2.3
+#
+# 以下是作者自己的配置，當範例用。改造時把 name、trigger_type、wake_on
+# 換成你的 agent；角色名稱（coo/cto/cmo）也可以自己定，記得同步改
+# AGENTS.md、Issue 表單與 GitHub 標籤。
+agents:
+  coo:
+    name: "Grok Bot"
+    trigger_type: "github_native"    # 支援: github_native | api | webhook | email
+    wake_on: "issue.assigned"         # Grok routine 已知支援
+    write_scope: "01_ops_strategy/"
+    # webhook: 未查證 Grok 是否提供可呼叫的 endpoint，暫不使用
+  cto:
+    name: "Claude（Claude Code 排程任務）"
+    trigger_type: "github_native"
+    wake_on: "issue.labeled"          # 標籤 role:cto，已實測
+    fallback: "api"                   # POST /v1/claude_code/routines/{trig_id}/fire
+    api_token_secret: "CLAUDE_ROUTINE_TOKEN"
+    write_scope: "02_product_eng/"
+  cmo:
+    name: "Meta Muse"
+    trigger_type: "email"
+    target_email_secret: "MUSE_INBOX_EMAIL"
+    write_scope: "03_marketing_intel/"

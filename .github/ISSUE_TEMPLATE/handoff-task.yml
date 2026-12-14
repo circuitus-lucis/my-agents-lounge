@@ -1,0 +1,46 @@
+name: 交接工單（Handoff Task）
+description: 標準跨部門交接表單。動手改任何 repo 前先開這張工單，完成時在此回報。
+title: "[Handoff] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        開單後，手動加上目標角色的喚醒訊號（Phase 1）：`role:cto` 標籤喚醒 Claude 排程任務；指派給 Grok 監看的對象喚醒 Grok。
+        協作規則見 `00_ceo_directives/AGENTS.md`。
+  - type: dropdown
+    id: next_role
+    attributes:
+      label: 目標角色（next_role）
+      description: 對應 config/agents.registry.yaml 的角色；ceo 表示需要人類決定。
+      options:
+        - coo
+        - cto
+        - cmo
+        - ceo
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 摘要（summary）
+      description: 要做什麼、為什麼；若會修改其他 repo 或本機專案檔案，寫明改哪裡。
+    validations:
+      required: true
+  - type: input
+    id: artifact_path
+    attributes:
+      label: 交付物路徑（artifact_path）
+      description: 相關檔案在本 repo 的路徑，沒有可留空。
+      placeholder: 01_ops_strategy/2026-12-proposal-01.md
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: 驗收條件（acceptance_criteria）
+      description: 一行一項。
+      placeholder: |
+        - 產出技術實作 SPEC
+        - 評估所需開發工時
+    validations:
+      required: true
